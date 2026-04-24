@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi ti?t đơn thu?c</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="nav">
+        <a th:href="@{/prescriptions}">Xem danh sách đơn thu?c</a>
+        <a th:href="@{/prescriptions/add}">Thêm đơn thu?c m?i</a>
+        <a th:href="@{/lazy-error-note}">K?ch b?n l?i Lazy</a>
+    </div>
+
+    <div class="card">
+        <h1>Chi ti?t đơn thu?c</h1>
+        <p><b>M? đơn:</b> <span th:text="${prescription.prescriptionCode}"></span></p>
+        <p><b>B?nh nhân:</b> <span th:text="${prescription.patient.patientCode + ' - ' + prescription.patient.fullName}"></span></p>
+        <p><b>Ngày l?p:</b> <span th:text="${prescription.createdDate}"></span></p>
+        <p><b>Ch?n đoán:</b> <span th:text="${prescription.diagnosis}"></span></p>
+
+        <table>
+            <thead>
+            <tr>
+                <th>M? thu?c</th>
+                <th>Tên thu?c</th>
+                <th>Đơn v?</th>
+                <th>S? lư?ng</th>
+                <th>Cách dùng</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="detail : ${prescription.details}">
+                <td th:text="${detail.medicine.medicineCode}"></td>
+                <td th:text="${detail.medicine.medicineName}"></td>
+                <td th:text="${detail.medicine.unit}"></td>
+                <td th:text="${detail.quantity}"></td>
+                <td th:text="${detail.usageNote}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

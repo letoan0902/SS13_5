@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>K?ch b?n l?i Lazy</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="nav">
+        <a th:href="@{/prescriptions}">Xem danh sách đơn thu?c</a>
+        <a th:href="@{/prescriptions/add}">Thêm đơn thu?c m?i</a>
+        <a th:href="@{/lazy-error-note}">K?ch b?n l?i Lazy</a>
+    </div>
+
+    <div class="card">
+        <h1>K?ch b?n l?i LazyInitializationException</h1>
+        <p>N?u l?y danh sách đơn thu?c b?ng truy v?n <b>FROM Prescription</b>, thu?c tính <b>details</b> đang đ? <b>FetchType.LAZY</b> s? chưa đư?c t?i ngay.</p>
+        <p>Khi transaction/session đ? đóng mà view m?i g?i <b>prescription.details</b> ho?c <b>detail.medicine</b>, Hibernate không c?n Session đ? truy v?n b? sung nên phát sinh <b>LazyInitializationException</b>.</p>
+        <p>Cách kh?c ph?c trong bài này: repository dùng <b>JOIN FETCH</b> đ? t?i s?n b?nh nhân, chi ti?t đơn thu?c và thu?c trong cùng Session trư?c khi tr? d? li?u sang Thymeleaf.</p>
+        <p>Cách khác có th? dùng: truy c?p collection trong service c?n transaction, chuy?n sang DTO, ho?c m? transaction/session bao quanh ph?n c?n đ?c d? li?u.</p>
+    </div>
+</div>
+</body>
+</html>

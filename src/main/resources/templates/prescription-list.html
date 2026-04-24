@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Qu?n l? đơn thu?c</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="nav">
+        <a th:href="@{/prescriptions}">Xem danh sách đơn thu?c</a>
+        <a th:href="@{/prescriptions/add}">Thêm đơn thu?c m?i</a>
+        <a th:href="@{/lazy-error-note}">K?ch b?n l?i Lazy</a>
+    </div>
+
+    <div class="card">
+        <h1>Danh sách đơn thu?c</h1>
+        <form class="search" th:action="@{/prescriptions}" method="get">
+            <input type="text" name="patientCode" th:value="${patientCode}" placeholder="T?m theo m? b?nh nhân, ví d? BN001">
+            <button class="btn" type="submit">T?m ki?m</button>
+        </form>
+
+        <table>
+            <thead>
+            <tr>
+                <th>M? đơn</th>
+                <th>M? b?nh nhân</th>
+                <th>Tên b?nh nhân</th>
+                <th>Ngày l?p</th>
+                <th>Ch?n đoán</th>
+                <th>S? thu?c</th>
+                <th>Chi ti?t</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="prescription : ${prescriptions}">
+                <td th:text="${prescription.prescriptionCode}"></td>
+                <td><span class="badge" th:text="${prescription.patient.patientCode}"></span></td>
+                <td th:text="${prescription.patient.fullName}"></td>
+                <td th:text="${prescription.createdDate}"></td>
+                <td th:text="${prescription.diagnosis}"></td>
+                <td th:text="${prescription.details.size()}"></td>
+                <td><a th:href="@{/prescriptions/{id}(id=${prescription.id})}">Xem</a></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(prescriptions)}">
+                <td colspan="7">Không có đơn thu?c phù h?p.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

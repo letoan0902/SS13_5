@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm đơn thu?c</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="nav">
+        <a th:href="@{/prescriptions}">Xem danh sách đơn thu?c</a>
+        <a th:href="@{/prescriptions/add}">Thêm đơn thu?c m?i</a>
+        <a th:href="@{/lazy-error-note}">K?ch b?n l?i Lazy</a>
+    </div>
+
+    <div class="card">
+        <h1>Thêm đơn thu?c m?i</h1>
+        <form th:action="@{/prescriptions/save}" th:object="${prescriptionForm}" method="post">
+            <div class="form-row">
+                <label>B?nh nhân</label>
+                <select th:field="*{patientId}">
+                    <option value="">-- Ch?n b?nh nhân --</option>
+                    <option th:each="patient : ${patients}" th:value="${patient.id}"
+                            th:text="${patient.patientCode + ' - ' + patient.fullName}"></option>
+                </select>
+                <div class="error" th:if="${#fields.hasErrors('patientId')}" th:errors="*{patientId}"></div>
+            </div>
+
+            <div class="form-row">
+                <label>Ch?n đoán</label>
+                <textarea th:field="*{diagnosis}" rows="3" placeholder="Nh?p ch?n đoán"></textarea>
+            </div>
+
+            <div class="form-row">
+                <label>Thu?c</label>
+                <select th:field="*{medicineId}">
+                    <option value="">-- Ch?n thu?c --</option>
+                    <option th:each="medicine : ${medicines}" th:value="${medicine.id}"
+                            th:text="${medicine.medicineCode + ' - ' + medicine.medicineName + ' (' + medicine.unit + ')'}"></option>
+                </select>
+                <div class="error" th:if="${#fields.hasErrors('medicineId')}" th:errors="*{medicineId}"></div>
+            </div>
+
+            <div class="form-row">
+                <label>S? lư?ng</label>
+                <input type="number" th:field="*{quantity}" min="0" placeholder="S? lư?ng thu?c">
+                <div class="error" th:if="${#fields.hasErrors('quantity')}" th:errors="*{quantity}"></div>
+            </div>
+
+            <div class="form-row">
+                <label>Cách dùng</label>
+                <input type="text" th:field="*{usageNote}" placeholder="Ví d?: u?ng sau ăn">
+            </div>
+
+            <button class="btn" type="submit">Lưu đơn thu?c</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>
